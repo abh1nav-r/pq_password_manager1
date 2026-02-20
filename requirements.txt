@@ -1,0 +1,9 @@
+Flask==2.3.2
+Flask-SQLAlchemy==3.0.3
+Flask-Login==0.6.2
+argon2-cffi==21.3.0
+Werkzeug==2.3.7
+pyotp==2.8.0
+zxcvbn==4.4.28
+qrcode==7.4.2
+oqs-python==0.5.0  # Add this for post-quantum cryptography

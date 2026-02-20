@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <h2>Your Passwords</h2>
+    </div>
+    <div class="col-auto">
+        <a href="{{ url_for('main.add_password') }}" class="btn btn-primary">
+            + Add Password
+        </a>
+    </div>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-hover">
+        <thead class="table-light">
+            <tr>
+                <th>Website</th>
+                <th>Username</th>
+                <th>Strength</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in entries %}
+            <tr>
+                <td>{{ entry.website }}</td>
+                <td>{{ entry.username }}</td>
+                <td>
+                    <div class="progress">
+                        <div class="progress-bar 
+                            {% if entry.strength_score == 4 %}bg-success
+                            {% elif entry.strength_score == 3 %}bg-primary
+                            {% elif entry.strength_score == 2 %}bg-info
+                            {% elif entry.strength_score == 1 %}bg-warning
+                            {% else %}bg-danger{% endif %}" 
+                            style="width: {{ (entry.strength_score + 1) * 25 }}%">
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <a href="{{ url_for('main.view_password', entry_id=entry.id) }}" 
+                       class="btn btn-sm btn-outline-primary">View</a>
+                    <!-- Delete button with confirmation modal -->
+                    <button type="button" class="btn btn-sm btn-outline-danger" 
+                            data-bs-toggle="modal" data-bs-target="#deleteModal{{ entry.id }}">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center">No passwords saved yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Delete Confirmation Modals -->
+{% for entry in entries %}
+<div class="modal fade" id="deleteModal{{ entry.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Deletion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the password for <strong>{{ entry.website }}</strong>?</p>
+                <p class="text-danger"><strong>This action cannot be undone.</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form action="{{ url_for('main.delete_password', entry_id=entry.id) }}" method="POST">
+                    <button type="submit" class="btn btn-danger">Delete Permanently</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

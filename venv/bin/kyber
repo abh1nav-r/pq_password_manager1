@@ -1,0 +1,7 @@
+#!/home/mani/projects/pq_password_manager1/venv/bin/python3
+import sys
+from kyber.main import console
+if __name__ == '__main__':
+    if sys.argv[0].endswith('.exe'):
+        sys.argv[0] = sys.argv[0][:-4]
+    sys.exit(console())
